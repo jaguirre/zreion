@@ -1,5 +1,7 @@
 [build-system]
-requires = ["setuptools", "wheel", "Cython", "oldest-supported-numpy"]
+# numpy is only needed at build time here; an extension built against numpy 2.x
+# also runs with numpy 1.x. numpy < 2.3 keeps manylinux2014 (glibc 2.17) wheels.
+requires = ["setuptools>=61", "wheel", "Cython>=3.0", "numpy>=2.0,<2.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.black]

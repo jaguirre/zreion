@@ -5,15 +5,10 @@
 """
 Setup file for zreion.
 
-Use setup.cfg to configure this project.
-
-This file was generated with PyScaffold 3.2.3.
-PyScaffold helps you to put up the scaffold of your new Python project.
-Learn more under: https://pyscaffold.org/
+Package metadata is in setup.cfg; this file only defines the Cython extension.
 """
 import sys
 
-from pkg_resources import VersionConflict, require
 from setuptools import setup, Extension
 
 import numpy
@@ -36,7 +31,8 @@ elif _is_platform_windows():
     extra_compile_args = ["/Ox", "/openmp"]
     extra_link_args = ["/openmp"]
 else:
-    extra_compile_args = ["-O3", "-fopenmp"]
+    # gnu99: Cython 3 generates C99 code, and older gcc (e.g. 4.8) defaults to C89
+    extra_compile_args = ["-O3", "-fopenmp", "-std=gnu99"]
     extra_link_args = ["-fopenmp"]
 
 zreion_ext = Extension(
@@ -51,15 +47,7 @@ zreion_ext = Extension(
     include_dirs=[numpy.get_include()],
 )
 
-try:
-    require("setuptools>=38.3")
-except VersionConflict:
-    print("Error: version of setuptools is too old (<38.3)!")
-    sys.exit(1)
-
-
 if __name__ == "__main__":
     setup(
-        use_pyscaffold=True,
         ext_modules=cythonize([zreion_ext], language_level=3),
     )

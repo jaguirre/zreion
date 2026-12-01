@@ -4,6 +4,7 @@
 
 # distutils: language = c
 # cython: linetrace=True
+# cython: cpow=True
 # python imports
 import numpy as np
 import warnings
